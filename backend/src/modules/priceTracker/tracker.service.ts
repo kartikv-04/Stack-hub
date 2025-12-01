@@ -219,8 +219,8 @@ export const updateTrackedProducts = async () => {
                 logger.error(`Failed to update product ${product._id}: ${err.message}`);
             }
         }
-    } catch (error) {
-        logger.error("Error in updateTrackedProducts:", error);
+    } catch (error: any) {
+        logger.error("Error in updateTrackedProducts:", error as any);
     } finally {
         if (browser) await browser.close();
     }
