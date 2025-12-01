@@ -89,21 +89,19 @@ class ApiClient {
     return this.request("/api/v1/auth/me", { method: "GET" });
   }
 
-  // NEW: Delete a tracked product
   async deleteProduct(productId: string): Promise<ApiResponse<null>> {
     return this.request<ApiResponse<null>>(`/api/v1/pricetrack/${productId}`, {
       method: "DELETE",
     })
   }
 
-  // NEW: Set price alert for a tracked product
   async setPriceAlert(productId: string, targetPrice: number): Promise<ApiResponse<null>> {
     return this.request<ApiResponse<null>>(`/api/v1/pricetrack/${productId}/alert`, {
       method: "POST",
       body: JSON.stringify({ targetPrice }),
     })
   }
-  // NEW: Get single product by ID
+
   async getProductById(productId: string): Promise<ApiResponse<Product>> {
     return this.request<ApiResponse<Product>>(`/api/v1/pricetrack/${productId}`, {
       method: "GET",
