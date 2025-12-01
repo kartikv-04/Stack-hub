@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -13,8 +14,8 @@ import type { Product } from "@/types"
 
 export interface ProductCardProps {
   product: Product;
-  onDelete?: (id: string) => void;                 // pass product ID when deleting
-  onUpdateAlert?: (id: string, enable: boolean, targetPrice: number) => void; // all info
+  onDelete?: (id: string) => void;
+  onUpdateAlert?: (id: string, enable: boolean, targetPrice: number) => void;
 }
 
 export function ProductCard({ product, onDelete, onUpdateAlert }: ProductCardProps) {
@@ -58,43 +59,47 @@ export function ProductCard({ product, onDelete, onUpdateAlert }: ProductCardPro
     <>
       <Card className="overflow-hidden hover:shadow-lg transition-all duration-200 group">
         <CardHeader className="p-0">
-          <div className="relative aspect-square">
-            <Image
-              src={product.productImg || "/placeholder.svg?height=300&width=300"}
-              alt={product.productName}
-              fill
-              className="object-cover group-hover:scale-105 transition-transform duration-200"
-            />
+          <Link href={`/dashboard/product/${product._id}`}>
+            <div className="relative aspect-square cursor-pointer">
+              <Image
+                src={product.productImg || "/placeholder.svg?height=300&width=300"}
+                alt={product.productName}
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-200"
+              />
 
-            {/* Price Change Badge */}
-            {isPriceDown && (
-              <Badge className="absolute top-2 left-2 bg-accent text-accent-foreground shadow-md">
-                <TrendingDown className="h-3 w-3 mr-1" />
-                {priceChangePercent.toFixed(1)}%
-              </Badge>
-            )}
-            {isPriceUp && (
-              <Badge variant="destructive" className="absolute top-2 left-2 shadow-md">
-                <TrendingUp className="h-3 w-3 mr-1" />+{priceChangePercent.toFixed(1)}%
-              </Badge>
-            )}
+              {/* Price Change Badge */}
+              {isPriceDown && (
+                <Badge className="absolute top-2 left-2 bg-accent text-accent-foreground shadow-md">
+                  <TrendingDown className="h-3 w-3 mr-1" />
+                  {priceChangePercent.toFixed(1)}%
+                </Badge>
+              )}
+              {isPriceUp && (
+                <Badge variant="destructive" className="absolute top-2 left-2 shadow-md">
+                  <TrendingUp className="h-3 w-3 mr-1" />+{priceChangePercent.toFixed(1)}%
+                </Badge>
+              )}
 
-            {/* Availability Badge */}
-            {!product.productIsavailable && (
-              <Badge variant="secondary" className="absolute top-2 right-2 shadow-md">
-                Out of Stock
-              </Badge>
-            )}
-          </div>
+              {/* Availability Badge */}
+              {!product.productIsavailable && (
+                <Badge variant="secondary" className="absolute top-2 right-2 shadow-md">
+                  Out of Stock
+                </Badge>
+              )}
+            </div>
+          </Link>
         </CardHeader>
 
         <CardContent className="p-4">
           <div className="space-y-3">
             {/* Product Info */}
             <div>
-              <h3 className="font-semibold text-foreground line-clamp-2 text-sm leading-tight hover:line-clamp-none transition-all">
-                {product.productName}
-              </h3>
+              <Link href={`/dashboard/product/${product._id}`}>
+                <h3 className="font-semibold text-foreground line-clamp-2 text-sm leading-tight hover:line-clamp-none transition-all hover:underline cursor-pointer">
+                  {product.productName}
+                </h3>
+              </Link>
               <div className="flex items-center justify-between mt-1">
                 <p className="text-xs text-muted-foreground">{product.productPlatform}</p>
                 <div className="flex items-center gap-1">
@@ -133,7 +138,7 @@ export function ProductCard({ product, onDelete, onUpdateAlert }: ProductCardPro
               </div>
             )}
 
-          
+
             {/* Action Buttons */}
             <div className="flex items-center justify-between pt-2 border-t border-border">
               <div className="flex items-center gap-2">

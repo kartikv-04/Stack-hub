@@ -21,16 +21,13 @@ export const getProductDetails = async (req: Request, res: Response) => {
 
     logger.info(`API scrape requested: ${url} (${platform})`);
 
-    const productDoc = await fetchProductDetails(url, platform);
-    // attach owner if available
     const user = (req as any).user;
-    if (user && productDoc && !(productDoc as any).owner) {
-      (productDoc as any).owner = user.id || user._id;
-      await (productDoc as any).save?.();
-    }
+    const userId = user ? (user.id || user._id) : null;
 
-    return res.status(200).json({ 
-      success: true, 
+    const productDoc = await fetchProductDetails(url, platform, userId);
+
+    return res.status(200).json({
+      success: true,
       data: productDoc // This includes productPriceHistory automatically
     });
   } catch (err: any) {
@@ -73,3 +70,18 @@ export const deleteProduct = async (req: Request, res: Response) => {
   await product.deleteOne();
   return res.status(200).json({ success: true, message: "Product deleted successfully" })
 }
+
+export const getProductById = async (req: Request, res: Response) => {
+  const user = (req as any).user;
+  const { productId } = req.params;
+
+  if (!user) return res.status(401).json({ success: false, message: "Unauthorized" });
+
+  const product = await ProductModel.findOne({ _id: productId, owner: user.id || user._id });
+
+  if (!product) {
+    return res.status(404).json({ success: false, message: "Product not found" });
+  }
+
+  return res.status(200).json({ success: true, data: product });
+};

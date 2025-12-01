@@ -4,6 +4,8 @@ import logger from "./config/logger.js";
 import { PORT, MONGO_URI } from './config/env.js';
 
 
+import { startCronJobs } from "./cron/priceUpdater.js";
+
 const startServer = async () => {
   try {
     if (!MONGO_URI) {
@@ -16,6 +18,9 @@ const startServer = async () => {
 
     await connectDB(MONGO_URI);
     logger.info("Database Connected Successfully");
+
+    // Start Cron Jobs
+    startCronJobs();
 
     app.listen(PORT, () => {
       logger.info(`Server running on PORT http://localhost:${PORT}`);

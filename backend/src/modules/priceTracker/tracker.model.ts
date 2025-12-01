@@ -70,6 +70,18 @@ const ProductSchema = new Schema<ProductDetails>({
 
  }, {timestamps : true})
 
-ProductSchema.index({ productId : 1, productPlatform : 1}, {unique : true})
+// Compound index to ensure a user can only track a specific product once
+ProductSchema.index({ productId: 1, productPlatform: 1, owner: 1 }, { unique: true });
+
+// Attempt to drop the old index if it exists (to fix the persistence issue)
+// This is a safe-guard for the migration
+try {
+    const ProductModel = model<ProductDetails>("Product", ProductSchema);
+    ProductModel.collection.dropIndex('productId_1_productPlatform_1').catch(() => {
+        // Index might not exist, which is fine
+    });
+} catch (e) {
+    // Ignore errors during model compilation/index dropping
+}
 
 export const ProductModel = model<ProductDetails>("Product", ProductSchema);

@@ -65,19 +65,19 @@ class ApiClient {
     const tokens = AuthManager.getTokens()
     return this.request<ApiResponse>("/api/v1/auth/signout", {
       method: "POST",
-      body: JSON.stringify({ 
-        refreshToken: tokens?.refreshToken 
+      body: JSON.stringify({
+        refreshToken: tokens?.refreshToken
       }),
     })
   }
 
   // Other endpoints that return ApiResponse<T> wrapper
   async trackProduct(data: TrackProductRequest): Promise<ApiResponse<Product>> {
-  return this.request<ApiResponse<Product>>("/api/v1/priceTrack", { 
-    method: "POST",
-    body: JSON.stringify(data),
-  })
-}
+    return this.request<ApiResponse<Product>>("/api/v1/priceTrack", {
+      method: "POST",
+      body: JSON.stringify(data),
+    })
+  }
 
   async getTrackedProducts(): Promise<ApiResponse<Product[]>> {
     return this.request<ApiResponse<Product[]>>("/api/v1/priceTrack")
@@ -101,6 +101,12 @@ class ApiClient {
     return this.request<ApiResponse<null>>(`/api/v1/pricetrack/${productId}/alert`, {
       method: "POST",
       body: JSON.stringify({ targetPrice }),
+    })
+  }
+  // NEW: Get single product by ID
+  async getProductById(productId: string): Promise<ApiResponse<Product>> {
+    return this.request<ApiResponse<Product>>(`/api/v1/pricetrack/${productId}`, {
+      method: "GET",
     })
   }
 }
